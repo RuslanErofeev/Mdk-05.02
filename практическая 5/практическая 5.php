@@ -72,7 +72,6 @@ foreach ($words as $word) {
     $firstChar = mb_substr($lowerWord, 0, 1, 'UTF-8');
     $lastChar = mb_substr($lowerWord, -1, 1, 'UTF-8');
     
-    // Сравниваем (если слово из 1 буквы подойдет; если нет — добавьте $length > 1)
     if ($firstChar === $lastChar) {
         echo $word . "\n";
     }

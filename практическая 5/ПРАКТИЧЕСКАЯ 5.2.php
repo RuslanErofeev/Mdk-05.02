@@ -1,94 +1,62 @@
->Практичсекая 5 - строки</h1>
-<h2>Задача 1</h2>
-<form action="">
-    <p>Введите строку с одной открывающейся и одной закрывающаяся скобкой:</p>
-    <input name="str">
-    <input type="submit" value="Отправить">
-</form>
+<h1>Практическая 5</h1>
+
+<h2>задание 2</h2>
 <?php
-function BetweenParentheses($str) {
-    $len = strlen($str);
-    $start = 0;
-    $finish = 0;
-    $result = "";
-    for ($i = 0; $i < $len; $i++) {
-        if ($str[$i] == "(") {
-            $start = $i;
-        }
-        if ($str[$i] == ")") {
-            $finish = $i;
-        }
+$str = ("На улице сегодня отличная погода");
+$spaces = 0; // подсчет пробелов
+
+// Перебираем строку по одной букве
+foreach (mb_str_split($str) as $char) { // разбтвает на массивы
+    
+    // Если встретили пробел — прибавляем 1
+    if ($char === ' ') {
+        $spaces = $spaces + 1;
     }
-    for ($j = $start + 1; $j < $finish; $j++) {
-        $result .= $str[$j];
+    
+    // Если встретили точку — останавливаем цик
+    if ($char === '.') { // ===
+        break;
     }
-    return $result;
 }
-if (isset($_GET['str'])) {
-    $str = $_GET['str'];
-    $res = BetweenParentheses($str);
-    echo "Была строка - $str <br> Стала - $res";
-}
+
+// Слов всегда на 1 больше, чем пробелов
+$words = $spaces + 1;
+
+echo $words;
 ?>
-<h2>Задача 2</h2>
-<form actions="">
-    <p>Введите строку, заканчивающаяся точкой:</p>
-    <input name="str">
-    <input type="submit" value="Отправить">
-</form>
-<?php
-if(isset($_GET['str'])){
-    $str = $_GET['str'];
-    $res = CountWords($str);
-    echo "В строке '$str' - $res слов, до точки";
-}
-function CountWords($str) {
-    $summ = 0;
-    for ($i = 0; $i < strlen($str); $i++) {
-        if ($str[$i] == ' ') {
-        $summ += 1;
-        }
-        if ($str[$i] == '.') {
-         $summ += 1; 
-            break;
-        }
-    } 
-    return $summ;
-}
-?>
+
+
 <h2>Задача 3</h2>
-<form actions="">
-    <p>Введите строку:</p>
-    <input name="str">
-    <input type="submit" value="Отправить">
-</form>
 <?php
-if(isset($_GET['str'])){
-    $str = $_GET['str'];
-    echo "Дана строка $str" . '<br> Слова, которые начинаются и оканчиваются одной и той же буквой: <br>';
-}
-function researchWordSimilarStartLast($str) {
-    $str = $str .' ';
-    $len = strlen($str);
-    $word = '';
-    for ($i = 0; $i < $len; $i++) {
-        $bukva = $str[$i];
-        if ($bukva == ' '){
-            if ($word != ''){
-                $first = $word[0];
-                $last = $word[strlen($word)-1];
-                if ($first == $last){
-                    return $word;
-                }
-                $word = "";
-            }
-        } else {
-            $word .= $bukva;
-        }
+
+$text = "Получили стипендию и купили что-то полезное!";
+
+// 1. Извлекаем все слова из строк
+preg_match_all('/[а-яёa-z]+/iu', $text, $matches);
+$words = $matches[0];
+
+echo "Исходная строка: $text\n\n";
+echo "Найденные слова:\n";
+
+// Перебираем каждое слово
+foreach ($words as $word) {
+    //  'А' и 'а' считались одинаковыми
+    $lowerWord = mb_strtolower($word, 'UTF-8');
+    
+    // Получаем длину слова
+    $length = mb_strlen($lowerWord, 'UTF-8');
+    
+    // Берем первую и последнюю буквы
+    $firstChar = mb_substr($lowerWord, 0, 1, 'UTF-8');
+    $lastChar = mb_substr($lowerWord, -1, 1, 'UTF-8');
+    
+
+    if ($firstChar === $lastChar) {
+        echo $word . "\n";
     }
 }
-echo researchWordSimilarStartLast($str);
 ?>
+
 <h2>Задача 4</h2>
 <form actions="">
     <p>Введите строку:</p>

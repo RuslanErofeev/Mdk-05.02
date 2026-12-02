@@ -238,8 +238,5 @@ if(isset($_GET['str'])){
     }
     echo $newStr;
 }
-<<<<<<< HEAD
+
 ?>
-=======
-?>
->>>>>>> fc430dcf6fb7ac7039ec8fcdf3bb5526853f5551

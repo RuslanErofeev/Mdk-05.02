@@ -39,4 +39,12 @@ function isPositive($a)
 $nums3 = [4,5,6,2,45,-3];
 var_dump(arrary_filter($nums3, 'ispISITIVE'));
 ?>
-<h2>Получекение олного знасения</h2>
+<h2>Применение функций</h2>
+<?php
+function square($a)
+{
+    return $a ** 2;
+}
+arrary_walk($nums, 'square');
+print_r()
+?>

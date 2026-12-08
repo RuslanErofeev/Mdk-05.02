@@ -3,12 +3,12 @@
 <?php
 $nums = [2,2,32,23];
 $nums2 = [2,245,,23];
-$res = arrary_merge($nums, $nums2);
+$res = array_merge($nums, $nums2);
 var_dump($res);
 ?>
 <h2>Замена</h2>
 <?php
-var_dump((arrary_flip($nums)));
+var_dump((array_flip($nums)));
 ?>
 <h2>Функция соеденяющая массиы</h2>
 <?php
@@ -26,7 +26,7 @@ function double($A)
 {
     return $a * 2;
 }
-var_dump(arrary_map('double', $nums));
+var_dump(array_map('double', $nums));
 
 ?>
 
@@ -37,7 +37,7 @@ function isPositive($a)
     return $a > 0 ;
 }
 $nums3 = [4,5,6,2,45,-3];
-var_dump(arrary_filter($nums3, 'ispISITIVE'));
+var_dump(array_filter($nums3, 'ispISITIVE'));
 ?>
 <h2>Применение функций</h2>
 <?php
@@ -45,6 +45,6 @@ function square($a)
 {
     return $a ** 2;
 }
-arrary_walk($nums, 'square');
+array_walk($nums, 'square');
 print_r()
 ?>

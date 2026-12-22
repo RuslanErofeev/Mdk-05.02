@@ -149,6 +149,117 @@ $products = [
 
 
 
+<h2>Pflfybt 4</h2>
+<?php
+// Массив товаров швейной фурнитуры
+$products = [
+    [
+        'name' => 'Пуговицы перламутровые 15 мм',
+        'category' => 'Пуговицы',
+        'price' => 120,
+        'image' => 'https://example.com'
+    ],
+    [
+        'name' => 'Молния потайная 20 см (черная)',
+        'category' => 'Молнии',
+        'price' => 45,
+        'image' => 'https://example.com'
+    ],
+    [
+        'name' => 'Нитки армированные 45ЛЛ (белые)',
+        'category' => 'Нитки',
+        'price' => 65,
+        'image' => 'https://example.com'
+    ],
+    [
+        'name' => 'Пуговицы джинсовые металлические',
+        'category' => 'Пуговицы',
+        'price' => 180,
+        'image' => 'https://example.com'
+    ],
+    [
+        'name' => 'Нитки мулине (набор 12 цветов)',
+        'category' => 'Нитки',
+        'price' => 240,
+        'image' => 'https://example.com'
+    ],
+];
+
+// Список всех существующих категорий (включая пустую категорию для проверки)
+$allCategories = ['Пуговицы', 'Молнии', 'Нитки', 'Ленты и кружево'];
+
+// Получаем категорию из формы (GET или POST)
+$selectedCategory = trim($_GET['category'] ?? '');
+?>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр категории — Швейная фурнитура</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .product { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; max-width: 350px; }
+        .product img { max-width: 100px; display: block; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+<h2>Поиск товаров по категории</h2>
+
+<!-- Форма выбора/ввода категории -->
+<form method="GET" action="">
+    <label for="category">Введите категорию:</label>
+    <input type="text" id="category" name="category" list="categories-list" 
+           value="<?= htmlspecialchars($selectedCategory) ?>" placeholder="Например: Пуговицы">
+    <datalist id="categories-list">
+        <?php foreach ($allCategories as $cat): ?>
+            <option value="<?= htmlspecialchars($cat) ?>">
+        <?php endforeach; ?>
+    </datalist>
+    <button type="submit">Показать</button>
+</form>
+
+<hr>
+
+<?php
+if ($selectedCategory !== '') {
+    // 1. Проверяем, существует ли такая категория (без учета регистра)
+    $categoryExists = false;
+    foreach ($allCategories as $cat) {
+        if (mb_strtolower($cat) === mb_strtolower($selectedCategory)) {
+            $categoryExists = true;
+            break;
+        }
+    }
+
+    if (!$categoryExists) {
+        echo '<p><strong>Ничего не найдено</strong></p>';
+    } else {
+        // 2. Фильтруем товары выбранной категории
+        $filteredProducts = array_filter($products, function ($item) use ($selectedCategory) {
+            return mb_strtolower($item['category']) === mb_strtolower($selectedCategory);
+        });
+
+        // 3. Выводим результат
+        if (empty($filteredProducts)) {
+            echo '<p><strong>В категории пока нет товаров</strong></p>';
+        } else {
+            foreach ($filteredProducts as $product) {
+                echo '<div class="product">';
+                echo '<img src="' . htmlspecialchars($product['image']) . '" alt="' . htmlspecialchars($product['name']) . '">';
+                echo '<strong>' . htmlspecialchars($product['name']) . '</strong><br>';
+                echo 'Категория: ' . htmlspecialchars($product['category']) . '<br>';
+                echo 'Цена: ' . $product['price'] . ' руб.';
+                echo '</div>';
+            }
+        }
+    }
+}
+?>
 
 </body>
 </html>
+
+
+
